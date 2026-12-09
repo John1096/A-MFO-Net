@@ -35,7 +35,7 @@ has its own results.
 | Optimizer | AdamW, initial learning rate 0.001, weight decay 0.000001 |
 | Learning-rate schedule | Halve the learning rate every 50 epochs |
 | Training | 100 epochs, batch size 2, FP32 |
-| Random seeds | 42 (default), 43, and 44 for the three reported runs |
+| Random seeds | 42, 43, and 44 (one seed per reported run) |
 | Graph | 8 nearest neighbors, 2 processor layers each in the encoder and decoder |
 | Latent grid | 32 × 32 × 32, with 64 channels |
 | Fourier operator | 4 layers, 12 modes per spatial axis, padding 8 |
