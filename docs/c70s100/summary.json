@@ -1,0 +1,237 @@
+{
+  "model": "A-MFO Net",
+  "run": "mfo-downloaded-20261117T062538Z",
+  "case": "c70s100",
+  "held_out": true,
+  "epoch": 100,
+  "coordinates": "Native X depth, Y height, Z length, metres",
+  "reference": "Native CFD cell values on the identical data-center mesh at the same physical times.",
+  "forecast": "One 200-step rollout. The first state and each step's noninterior boundary fields come from the CFD data. The interior evolves from the previous prediction.",
+  "field_order": [
+    "Ux (m/s)",
+    "Uy (m/s)",
+    "Uz (m/s)",
+    "pressure (Pa)",
+    "temperature (degC)"
+  ],
+  "timing": {
+    "samples_scored": 200,
+    "step_s": 0.05,
+    "first_scored_s": 0.05,
+    "last_scored_s": 10.0,
+    "snapshots_s": [
+      2.5,
+      5.0,
+      7.5,
+      10.0
+    ]
+  },
+  "mask": {
+    "description": "Trainer's point-to-cell six-channel one-hot average, interior channel 1 > 0.5. Exclude all audited ceiling solids. Other cells have NaN error in the VTU.",
+    "native_cells": 87759,
+    "scored_cells": 57295,
+    "copied_cells_total": 30464,
+    "solid_ceiling_cells": 3387,
+    "solid_and_copied_cells": 3387,
+    "solid_and_predicted_cells": 0,
+    "copied_cells_excluding_ceiling": 27077,
+    "native_volume_m3": 60.19088704045088,
+    "scored_volume_m3": 38.53357091266421,
+    "ceiling_volume_m3": 1.3166786702299826
+  },
+  "field_definitions": {
+    "temperature_rmse_C": "Cell-wise square root of the mean squared temperature difference over the 200 forecast instants.",
+    "velocity_rmse_m_s": "Cell-wise square root of the mean squared three-component vector difference over the 200 forecast instants.",
+    "temperature_abs_<time>_C": "Absolute temperature difference at the single specified forecast time.",
+    "velocity_norm_<time>_m_s": "Euclidean norm of predicted minus reference velocity at the single specified forecast time."
+  },
+  "regional_definition": "Positive native cell volume weights; aggregate squared errors before taking one square root. Region membership uses centers in the surveyed ACU return shaft and hot-aisle boxes, or above the 2.73 m ceiling.",
+  "regions": {
+    "all_scored_cells": {
+      "cell_count": 57295,
+      "volume_m3": 38.53357091266421,
+      "temperature_rmse_C": 0.4397210522858777,
+      "velocity_rmse_m_s": 0.4207995805270584,
+      "temperature_rmse_10s_C": 0.6787486308796898,
+      "velocity_rmse_10s_m_s": 0.5713558623746346
+    },
+    "ACU_return_shaft": {
+      "cell_count": 3691,
+      "volume_m3": 1.7334550839309188,
+      "temperature_rmse_C": 0.4762258147533022,
+      "velocity_rmse_m_s": 0.24569902412460587,
+      "temperature_rmse_10s_C": 0.577987041311933,
+      "velocity_rmse_10s_m_s": 0.24593980575366567
+    },
+    "hot_aisle": {
+      "cell_count": 8912,
+      "volume_m3": 4.812256593523536,
+      "temperature_rmse_C": 0.59821837058531,
+      "velocity_rmse_m_s": 0.22597488495518148,
+      "temperature_rmse_10s_C": 0.735233979774038,
+      "velocity_rmse_10s_m_s": 0.21737500337469184
+    },
+    "above_false_ceiling": {
+      "cell_count": 1623,
+      "volume_m3": 1.4061751705470753,
+      "temperature_rmse_C": 0.4657778414665504,
+      "velocity_rmse_m_s": 0.3183012788403469,
+      "temperature_rmse_10s_C": 0.545197797281283,
+      "velocity_rmse_10s_m_s": 0.2914115023324312
+    }
+  },
+  "spatial_distribution": {
+    "temperature_abs_2p5s_C": {
+      "volume_weighted_p50": 0.110565185546875,
+      "volume_weighted_p95": 0.7950935363769531,
+      "volume_weighted_p99": 1.203084945678711,
+      "max": 4.516996383666992,
+      "max_cell_id": 55259,
+      "max_cell_center_xyz_m": [
+        2.305449962615967,
+        2.0165500044822693,
+        3.649999976158142
+      ]
+    },
+    "velocity_norm_2p5s_m_s": {
+      "volume_weighted_p50": 0.18612349890169397,
+      "volume_weighted_p95": 0.5417144722042175,
+      "volume_weighted_p99": 0.8840296156074234,
+      "max": 6.107370008920469,
+      "max_cell_id": 57095,
+      "max_cell_center_xyz_m": [
+        0.16250000149011612,
+        0.006550000049173832,
+        4.75
+      ]
+    },
+    "temperature_abs_5s_C": {
+      "volume_weighted_p50": 0.1502857208251953,
+      "volume_weighted_p95": 0.7730598449707031,
+      "volume_weighted_p99": 1.3030776977539062,
+      "max": 6.5340118408203125,
+      "max_cell_id": 55259,
+      "max_cell_center_xyz_m": [
+        2.305449962615967,
+        2.0165500044822693,
+        3.649999976158142
+      ]
+    },
+    "velocity_norm_5s_m_s": {
+      "volume_weighted_p50": 0.22282424577380974,
+      "volume_weighted_p95": 0.6606295068257131,
+      "volume_weighted_p99": 0.9731555628920182,
+      "max": 5.6284908280974815,
+      "max_cell_id": 83925,
+      "max_cell_center_xyz_m": [
+        3.4144999980926514,
+        0.006550000049173832,
+        5.3500001430511475
+      ]
+    },
+    "temperature_abs_7p5s_C": {
+      "volume_weighted_p50": 0.21321487426757812,
+      "volume_weighted_p95": 0.8523960113525391,
+      "volume_weighted_p99": 1.8602237701416016,
+      "max": 5.794464111328125,
+      "max_cell_id": 50830,
+      "max_cell_center_xyz_m": [
+        1.1024999618530273,
+        2.0165500044822693,
+        3.649999976158142
+      ]
+    },
+    "velocity_norm_7p5s_m_s": {
+      "volume_weighted_p50": 0.30618016766306105,
+      "volume_weighted_p95": 0.9747860822223074,
+      "volume_weighted_p99": 1.5140301413837995,
+      "max": 6.832608746288317,
+      "max_cell_id": 83914,
+      "max_cell_center_xyz_m": [
+        3.4144999980926514,
+        0.006550000049173832,
+        5.252500057220459
+      ]
+    },
+    "temperature_abs_10s_C": {
+      "volume_weighted_p50": 0.473358154296875,
+      "volume_weighted_p95": 1.1342639923095703,
+      "volume_weighted_p99": 2.2483367919921875,
+      "max": 5.50140380859375,
+      "max_cell_id": 50830,
+      "max_cell_center_xyz_m": [
+        1.1024999618530273,
+        2.0165500044822693,
+        3.649999976158142
+      ]
+    },
+    "velocity_norm_10s_m_s": {
+      "volume_weighted_p50": 0.3879444953484419,
+      "volume_weighted_p95": 1.1048180597540755,
+      "volume_weighted_p99": 1.6624565388070836,
+      "max": 6.676489415856326,
+      "max_cell_id": 83914,
+      "max_cell_center_xyz_m": [
+        3.4144999980926514,
+        0.006550000049173832,
+        5.252500057220459
+      ]
+    },
+    "temperature_rmse_C": {
+      "volume_weighted_p50": 0.25352290798701854,
+      "volume_weighted_p95": 0.8180502481570568,
+      "volume_weighted_p99": 1.422009696644924,
+      "max": 5.0643558139496925,
+      "max_cell_id": 55259,
+      "max_cell_center_xyz_m": [
+        2.305449962615967,
+        2.0165500044822693,
+        3.649999976158142
+      ]
+    },
+    "velocity_rmse_m_s": {
+      "volume_weighted_p50": 0.32026204155982396,
+      "volume_weighted_p95": 0.7620204225105985,
+      "volume_weighted_p99": 1.0836034176047467,
+      "max": 6.1438056927960165,
+      "max_cell_id": 83914,
+      "max_cell_center_xyz_m": [
+        3.4144999980926514,
+        0.006550000049173832,
+        5.252500057220459
+      ]
+    }
+  },
+  "provenance": {
+    "paths_relative_to_workspace": {
+      "MFO_Net/gnnfno_bc/runs_downloaded/mfo-downloaded-20261117T062538Z/checkpoints/epoch_0100.pt": "8fed24c001cd1de1b3038ffe7293385b01fc7101c2bf1d3449960771052bce67",
+      "MFO_Net/gnnfno_bc/runs_downloaded/mfo-downloaded-20261117T062538Z/test_rollout/c70s100/trajectory.npz": "fc370195de6b5891b64222383b837bbdee9f881aa6c90491894d23d0c9e00be1",
+      "MFO_Net/gnnfno_bc/runs_downloaded/mfo-downloaded-20261117T062538Z/case_split.json": "7d57ae65df8f50e07cbb36204e301d5f4327c39c725793275d4caed8eabbe8b6",
+      "MFO_Net/gnnfno_bc/runs_downloaded/mfo-downloaded-20261117T062538Z/resolved_config.yaml": "14793e059470d48e3d84d6f0ad5d9ec4f8b002781aa28f12fe5c1d1fc5e8cb1a",
+      "boundary_typed_vtk_local/c70s100/1_0.vtk": "ea23e706e0aec8d43059aa61ea8bb960d3060ec2e974c35100c84135d9c289e9",
+      "vtkdata/c70s100/1.pvd": "c4bb844299d4a2f7701f28e72de4a62144903a0a0fc73988ab73f08b000b8c65",
+      "MFO_Net/rendering/data_explorer/containment_solid_cell_ids.npy": "e449c397d6e0a705b5d6441cd1d0253cad4b47c97550c7febb4aa1b745b44147",
+      "MFO_Net/rendering/data_explorer/containment_animation_manifest.json": "40dfdf854006a30faf7196613b4036fcf5d7c72b0e99f9dc90948b4d28ede932",
+      "MFO_Net/rendering/output/containment_delivery_manifest.json": "9e316dea93c7d73b7750ec89893e0fdd38f4e2419d08a75cc8f628abb2b3360f",
+      "MFO_Net/rendering/data_prediction/scene_manifest.json": "cba0be047e66dcbe0b763eb28e5ebf12362ee56d63bdd79acc380c5d976cf36e",
+      "MFO_Net/gnnfno_bc/runs_downloaded/mfo-downloaded-20261117T062538Z/test_rollout/c70s100/rollout_metrics_per_step.csv": "8bdbf6e83ce2108c6faccdbbc84129184aa0c5a0d1794330044025c7d028def0",
+      "MFO_Net/gnnfno_bc/train_gnn_fno_semibc.py": "2ec49fe8c826ce3561bcded4248e9bc18451d86fdbea7c9d20bb31709aea9da7"
+    },
+    "trajectory_equal_to_exported_prediction_snapshots": {
+      "pred_0000.vtk": "403d0cf31501458a109ca22ae20b76911081c95488119c2f981a2fa67dae8688",
+      "pred_0050.vtk": "165e68956934054f826fc113b349a5dee60fd311f775718a183bf10b4e259cac",
+      "pred_0100.vtk": "28f653039b01a3e3749272ac29b9164918c80b2a91158aefd28d58bff562e733",
+      "pred_0150.vtk": "9417c28c728d3677aa7b331f30a1be1e0fadae83e983f2f26c9de0a77111c564",
+      "pred_0200.vtk": "cbaa4ae199abdad023ca1d2ed72f6c11670a759933ddd75342c1556e6e97b070"
+    },
+    "native_reference_hashes_verified_against": "MFO_Net/rendering/data_explorer/containment_animation_manifest.json",
+    "ordered_reference_file_hashes_sha256": "164e5e6643c07a5761f3ba3f3fdaca5dfe5cb68e78e85fc6970abbabb84220ab",
+    "mesh_verification": "Coordinates, cell types, connectivity and native cell ordering matched at all 201 times. At 0 s all fields matched exactly. On the copied cells all five channels matched exactly at every frame. Five independent saved prediction VTKs matched the trajectory exactly.",
+    "max_abs_difference_from_archived_all_cell_step_rmse": {
+      "vel_vec_rmse": 0.0,
+      "temperature_rmse": 0.0,
+      "pressure_rmse": 0.0
+    }
+  },
+  "fields_vtu_sha256": "0ec172abd1fbcb8f90cf0587f651956f56a19ad965cbf928288846f2dccf5dbc"
+}

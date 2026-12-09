@@ -8,6 +8,17 @@ server-room flow, pressure, and temperature forecasting. Selected paper figures
 and CSV metrics from the completed, capped three-seed campaign are included.
 The CFD dataset, trained weights, and prediction trajectories are not included.
 
+## Interactive data-center error map
+
+[Open the interactive A-MFO-Net error map](https://john1096.github.io/A-MFO-Net/) · [PDF figure](docs/c70s100/error-map.pdf) · [PNG figure](docs/c70s100/error-map.png) · [Numerical results](docs/c70s100/summary.json)
+
+This map shows a separate 10-second evaluation on the held-out **C70S100** data-center case.
+Switch between temperature and velocity, move the height slider, or select **Locate largest error** to jump to the peak at the selected forecast time.
+
+Across 200 forecast steps and 57,295 independently predicted cells, the volume-weighted root-mean-square error against CFD was **0.440 °C** for air temperature and **0.421 m/s** for the velocity vector. Scoring excludes cells whose boundary values were supplied from CFD. The highest cellwise temperature RMSE was above rack bank 3. The highest velocity RMSE was near the floor beside the hot aisle.
+
+[![A-MFO-Net data-center error map showing temperature and velocity errors and their peak locations](docs/c70s100/error-map.png)](https://john1096.github.io/A-MFO-Net/)
+
 ## Model and protocol
 
 The model in `gnnfno_bc/train_gnn_fno_semibc.py` encodes a sampled mesh graph,
