@@ -7,11 +7,31 @@ server-room flow, pressure, and temperature forecasting. The repository includes
 metrics from the 90% ACU extended-room benchmark and the 70% ACU thesis case.
 The CFD dataset, trained weights, and prediction trajectories are not included.
 
+## Full-room thesis result at 70% ACU output
+
+For the full-room study, server workload was 100% in all 13 CFD cases.
+Eleven cases were used for training, 65% ACU output for validation, and
+70% ACU output for the held-out test. The thesis evaluates the three-component
+velocity vector, pressure and temperature on interior nodes against CFD.
+The table gives the mean of the 200 stepwise relative L2 errors over 10 seconds.
+
+| Model | Combined velocity | Pressure | Temperature |
+| --- | ---: | ---: | ---: |
+| A-MFO-Net (final) | **3.67%** | **9.82%** | **0.52%** |
+
+The [rollout summary](metrics/thesis_c70s100/rollout_metrics_summary.txt)
+records the unrounded values. The [per-step CSV](metrics/thesis_c70s100/rollout_metrics_per_step.csv)
+gives each step's errors. The [timing log](metrics/thesis_c70s100/timing.txt)
+records 66.834 s end to end, including I/O and error calculation, with 42.437 s
+spent in model forward passes.
+
 ## Interactive data-center error map
 
 [Open the interactive A-MFO-Net error map](https://john1096.github.io/A-MFO-Net/) · [PDF figure](docs/c70s100/error-map.pdf) · [PNG figure](docs/c70s100/error-map.png) · [Numerical results](docs/c70s100/summary.json)
 
-This map shows a separate 10-second evaluation on the held-out **C70S100** data-center case.
+This map shows a separate spatial analysis at the same 70% ACU operating
+condition. The [spatial manifest](docs/c70s100/summary.json) identifies the
+map's source files. A common checkpoint with the thesis rollout remains unverified.
 Switch between temperature and velocity, move the height slider, or select **Locate largest error** to jump to the peak at the selected forecast time.
 
 Across 200 forecast steps and 57,295 independently predicted cells, the volume-weighted root-mean-square error against CFD was **0.440 °C** for air temperature and **0.421 m/s** for the velocity vector. Scoring excludes cells whose boundary values were supplied from CFD. The highest cellwise temperature RMSE was above rack bank 3. The highest velocity RMSE was near the floor beside the hot aisle.
