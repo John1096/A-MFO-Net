@@ -1,0 +1,6 @@
+Rollout steps: 200
+Full rollout wall time (seconds): 66.833919
+Full rollout wall time (minutes): 1.113899
+Pure model forward time total (seconds): 42.437018
+Average model forward time per step (seconds): 0.212185
+Average full wall time per step incl. IO/metrics (seconds): 0.334170

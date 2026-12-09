@@ -1,5 +1,9 @@
 # A-MFO-Net rollout metrics
 
+The [full-room thesis rollout at 70% ACU](thesis_c70s100/) has its own 200-step metrics and timing records.
+
+## Extended-room benchmark at 90% ACU
+
 These CSVs were copied unchanged from the completed matched A-MFO-Net runs used
 in the submitted manuscript. The files correspond to seeds 42, 43, and 44,
 respectively:

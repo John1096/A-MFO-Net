@@ -1,0 +1,15 @@
+Test case: c70s100
+Rollout steps: 200
+=== Timing ===
+Full rollout wall time (seconds): 66.833919
+Full rollout wall time (minutes): 1.113899
+Pure model forward time total (seconds): 42.437018
+Average model forward time per step (seconds): 0.212185
+Average full wall time per step incl. IO/metrics (seconds): 0.334170
+=== Average rollout metrics across timesteps ===
+     vel_vec | Avg RMSE = 1.327287e-01 | Avg RelL2 = 3.665241e-02
+          vx | Avg RMSE = 6.052170e-02 | Avg RelL2 = 5.326209e-02
+          vy | Avg RMSE = 6.900494e-02 | Avg RelL2 = 3.628599e-02
+          vz | Avg RMSE = 9.554232e-02 | Avg RelL2 = 3.338746e-02
+    pressure | Avg RMSE = 2.579802e+01 | Avg RelL2 = 9.821680e-02
+ temperature | Avg RMSE = 1.306551e-01 | Avg RelL2 = 5.190683e-03
