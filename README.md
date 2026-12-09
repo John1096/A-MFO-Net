@@ -1,11 +1,10 @@
 # A-MFO-Net
 
-**Publication status:** Accepted for SIGGRAPH Asia 2026 Technical Communications.
-The conference takes place in December 2026; the formal ACM citation is forthcoming.
+A-MFO-Net was accepted for [SIGGRAPH Asia 2026 Technical Communications](https://doi.org/10.1145/3829339.3847831).
 
 This repository contains the A-MFO-Net implementation for three-dimensional
-server-room flow, pressure, and temperature forecasting. Selected paper figures
-and CSV metrics from the completed, capped three-seed campaign are included.
+server-room flow, pressure, and temperature forecasting. The repository includes selected figures and per-step
+metrics from the 90% ACU extended-room benchmark and the 70% ACU thesis case.
 The CFD dataset, trained weights, and prediction trajectories are not included.
 
 ## Interactive data-center error map
@@ -19,38 +18,33 @@ Across 200 forecast steps and 57,295 independently predicted cells, the volume-w
 
 [![A-MFO-Net data-center error map showing temperature and velocity errors and their peak locations](docs/c70s100/error-map.png)](https://john1096.github.io/A-MFO-Net/)
 
-## Model and protocol
+## Model and initial settings
 
-The model in `gnnfno_bc/train_gnn_fno_semibc.py` encodes a sampled mesh graph,
-processes a regular 3-D latent grid with a Fourier neural operator, and decodes
-the grid features on the mesh. Its graph encoder and decoder use learned
-edge-aware attention. The state has five channels (three velocity components,
-pressure, temperature), and the supplied boundary type has six channels.
-The included configuration uses an eight-neighbor graph, a 32³ grid, 64 latent
-channels, four FNO layers with 12 modes, and two graph processor layers on
-each side of the FNO.
+A-MFO-Net forecasts three velocity components, pressure, and temperature. The
+graph encoder maps the mesh state onto a regular 3D grid, the Fourier neural
+operator updates that grid, and the graph decoder returns predictions to the mesh.
+Both graph stages use learned edge attention.
 
-`gnnfno_bc/train_amfo.py` fixes the frozen 14-training/2-validation/1-test
-case split, learned aligned attention, 100 epochs, batch size two, FP32,
-three-step autoregressive training, 2,048 sampled training cells per item, and
-a boundary-conditioned 400-step rollout on the held-out extended room. Loss
-is computed on interior cells. The validation pass is one-step; the historical
-`validation.rollout_steps` label is not a 20-step validation horizon.
+The settings below apply to the released **extended-room benchmark**. It uses
+14 training cases, two validation cases, and one held-out case at 90% ACU output
+and 100% server workload. The [full-room thesis evaluation at 70% ACU](metrics/thesis_c70s100/)
+has its own results.
 
-Two temporal sampling choices are exposed:
+| Parameter | Initial setting |
+| --- | --- |
+| Optimizer | AdamW, initial learning rate 0.001, weight decay 0.000001 |
+| Learning-rate schedule | Halve the learning rate every 50 epochs |
+| Training | 100 epochs, batch size 2, FP32 |
+| Random seeds | 42 (default), 43, and 44 for the three reported runs |
+| Graph | 8 nearest neighbors, 2 processor layers each in the encoder and decoder |
+| Latent grid | 32 × 32 × 32, with 64 channels |
+| Fourier operator | 4 layers, 12 modes per spatial axis, padding 8 |
+| Graph attention | Hidden width 32, temperature 1.0 |
 
-| Protocol | Training windows per epoch | Validation windows | Use |
-| --- | ---: | ---: | --- |
-| `submitted` | 200 | 20 | Earlier capped experiment |
-| `fullwindow` | 2,972 | 400 | Follow-up using every available start |
-
-Both use the same case split and 400-step all-cell test. The `fullwindow`
-choice does not change the 2,048-cell training query subsample. The
-`submitted` choice keeps the original output policy of all 401 prediction
-VTKs. The `fullwindow` choice keeps VTKs at steps 0, 20, 200, and 400 plus
-`trajectory.npz` with the full predicted sequence. The metric CSV records all
-400 forecast steps in either mode. Boundary values are imposed from the
-prescribed test state at each step, so the rollout is boundary conditioned.
+Training loss is computed on interior cells. The held-out evaluation covers 400
+forecast steps on the complete mesh and uses prescribed boundary values at
+each step. The [configuration](gnnfno_bc/config_amfo.yaml) and
+[trainer](gnnfno_bc/train_gnn_fno_semibc.py) define these settings.
 
 ## Data and environment
 
@@ -79,8 +73,7 @@ python gnnfno_bc/train_amfo.py \
   --data-root /path/to/cfd-data --output-root /path/to/output
 ```
 
-Choose `--protocol fullwindow` for the uncapped follow-up. The entry point
-refuses an existing run directory. It writes
+The entry point requires a new run directory. It writes
 `amfo_<protocol>_seed<seed>/resolved_config.yaml`, the final checkpoint,
 training and rollout metrics, and the test predictions beneath the output root.
 The original trainer also writes `epoch_XXXX.pt` snapshots at the configured
@@ -119,9 +112,11 @@ does not expose another network. The C70 integrity module and score-edge
 helpers are included because the original trainer imports them; their
 separate study launcher and artifacts are not included.
 
-The `metrics/` directory contains the 400-step A-MFO-Net rollout metrics from
-the earlier 200-window campaign; its README states their scope and provenance.
-The selected `figures/` directory is documented separately. Neither directory
-contains results from the full-window follow-up. No third-party checkout,
-baseline model implementation, checkpoint, or CFD frame is included. No
-license has been selected for the project source yet.
+The repository distributes the project implementation and excludes third-party source,
+baseline implementations, checkpoints, and CFD frames. A source license has yet
+to be selected.
+
+The [extended-room results](metrics/README.md) include per-step metrics from
+three 90% ACU runs. The [full-room thesis records](metrics/thesis_c70s100/)
+contain the 70% ACU rollout metrics and timing. The [figure index](figures/)
+identifies the experiment and quantities shown in each image.

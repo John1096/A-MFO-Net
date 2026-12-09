@@ -14,10 +14,9 @@ respectively:
 
 Each CSV has one row for forecast steps 1–400 on the held-out extended-room
 data-center case (90% ACU cooling, 100% server workload; 0.05 seconds per step).
-The training protocol was 100 epochs, 200 selected three-step windows per
-epoch, a 14/2/1 train/validation/test case split, and the complete 22,000-cell
-mesh at evaluation. These files belong to the earlier completed matched
-campaign, not the later full-window campaign.
+The model was trained for 100 epochs with a batch size of two. The case split
+was 14 for training, two for validation, and one for testing. Evaluation used
+the complete 22,000-cell mesh.
 
 `metric_scope=all` means all 22,000 mesh cells contribute to each reported
 metric. Recorded ground-truth values replace predictions outside the flow mask

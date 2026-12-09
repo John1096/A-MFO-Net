@@ -2,9 +2,7 @@
 
 These six PNGs were copied unchanged from the final submitted manuscript's
 `figures/` directory. They document the completed A-MFO-Net experiment reported
-in that manuscript. They do not show results from the later full-window training
-campaign. The PNGs contain rendered diagrams, plots, and visualizations, not CFD
-field arrays or prediction files.
+in that manuscript. The PNGs contain rendered diagrams, plots, and visualizations.
 
 | File | What it shows | Manuscript location |
 | --- | --- | --- |
@@ -17,9 +15,9 @@ field arrays or prediction files.
 
 The submitted study used a held-out extended-room test trajectory with 90% ACU
 cooling and 100% server workload, evaluated for 400 forecast steps at a
-0.05-second cadence. A-MFO-Net was trained for 100 epochs with 200 selected
-three-step training windows per epoch. Its final-step statistics in the
-comparison plot summarize seeds 42, 43, and 44. The rollout panels use seed 42.
+0.05-second cadence. A-MFO-Net was trained for 100 epochs with a batch size
+of two. The final-step comparison plot summarizes seeds 42, 43, and 44. The
+rollout panels use seed 42.
 See [the metric CSVs](../metrics/README.md) for A-MFO-Net's per-step values.
 
 Only paper-ready PNGs are included here. The comparison images show other
