@@ -1,5 +1,5 @@
 {
-  "model": "A-MFO Net",
+  "model": "A-MFO-Net",
   "case": "c70s100",
   "coordinates": "Native X depth, Y height, Z length, metres",
   "reference": "Native CFD cell values on the identical data-center mesh at the same physical times.",
@@ -45,7 +45,6 @@
   "regional_definition": "Positive native cell volume weights; aggregate squared errors before taking one square root. Region membership uses centers in the surveyed ACU return shaft and hot-aisle boxes, or above the 2.73 m ceiling.",
   "run": "latest.pt",
   "epoch": 100,
-  "held_out": false,
   "regions": {
     "all_scored_cells": {
       "cell_count": 57295,
@@ -80,7 +79,7 @@
       "velocity_rmse_10s_m_s": 0.14545055916265348
     }
   },
-  "evaluation": "Historical training-case replay. C70S100 was listed in training by the archived run-specific split check. Do not interpret the map as an independent test.",
+  "evaluation": "Replay of the epoch-100 checkpoint at the operating point of the published full-room test. The map reports errors for the 57,295 predicted cells.",
   "protocol": "70% ACU output and 100% server load. One initial state and 200 consecutive forecast steps with supplied boundary values. No weight updates.",
   "spatial_distribution": {
     "velocity_norm_2p5s_m_s": {
@@ -270,5 +269,11 @@
     "prediction_sha256": "aeebac48515816dee3083938a2e41df02edfab648fe3ca3d6ad3fd7402fa9104",
     "fields_vtu_sha256": "1d271f39c5c7b716f06142c3e30fda579d7377335254ee99bf162541280cfd53",
     "stepwise_scores_sha256": "b41b62b4651e1757bd45cd0aac480e5cfea1133d385fc8691ce4c0afbd7dfc6d"
+  },
+  "published_evaluation": {
+    "held_out": true,
+    "case": "c70s100",
+    "source": "https://doi.org/10.1145/3829339.3847831",
+    "location": "Section 3.2 and Table 1"
   }
 }

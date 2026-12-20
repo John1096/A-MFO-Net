@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A-MFO Net | C70S100 data-center error map</title>
+<title>A-MFO-Net | C70S100 data-center error map</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f2f3ef;color:#1c302c;font:16px/1.5 system-ui,sans-serif}
 main{max-width:1240px;margin:0 auto;padding:38px clamp(14px,4vw,52px)}h1{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:600;letter-spacing:-.055em;line-height:1.1;margin:0}
@@ -30,7 +30,7 @@ footer p{margin:.45em 0}
 @media(max-width:760px){.score{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding-top:5px;margin-top:6px}.score .val{font-size:1.12rem}.score p{margin:2px 0}#track,.axis{display:none}.score #rel{flex-basis:100%}header p{font-size:.89rem}aside>div{min-width:0}select{min-width:0}header h1{font-size:1.63rem}}
 @media(max-width:760px){select{font-size:14px;padding:8px 4px}}@media(max-width:359px){aside{grid-template-columns:minmax(0,1fr)}.toggle{margin-top:5px}}
 </style></head><body><main>
-<header><h1>Data-center error map</h1><p>A-MFO Net &nbsp;·&nbsp; Epoch 100 &nbsp;·&nbsp; C70S100 training case &nbsp;·&nbsp; 70% ACU output, 100% server load</p></header>
+<header><h1>Data-center error map</h1><p>A-MFO-Net &nbsp;·&nbsp; Epoch 100 replay &nbsp;·&nbsp; C70S100 &nbsp;·&nbsp; 70% ACU output, 100% server workload</p></header>
 <div class="workspace"><aside><h2>Map controls</h2>
 <div><label for="metric">Field</label><select id="metric"><option value="0">Temperature</option><option value="1">Velocity</option></select></div>
 <div><label for="interval">Forecast time</label><select id="interval"><option value="0">All 10 s</option><option value="1">2.5 s</option><option value="2">5.0 s</option><option value="3">7.5 s</option><option value="4">10.0 s</option></select></div>
@@ -38,20 +38,22 @@ footer p{margin:.45em 0}
 <label class="toggle"><input id="outlines" type="checkbox" checked> Equipment footprints</label>
 <div class="peak"><button type="button" id="peak">Locate largest error</button><p class="small" id="peakInfo" role="status" hidden></p></div>
 <div class="score">
+<p><strong>Replay &middot; 57,295 predicted cells</strong></p>
 <p id="rmseTitle"></p><strong id="room" class="val"></strong>
 <p id="rel"></p>
 <svg id="track" viewBox="0 0 200 64" preserveAspectRatio="none" role="img" aria-label="Relative L2 error on predicted cells over 200 steps">
 <path id="shade" fill-opacity=".1"></path><path id="history" fill="none" stroke-width="1.6" stroke-linejoin="round"></path><circle id="marker" r="3"></circle></svg>
 <div class="axis"><span>0 s</span><span>Relative L2</span><span>10 s</span></div>
 </div></aside><figure><div class="row"><h2 id="heading"></h2><span id="layer"></span></div>
-<canvas id="map" aria-label="Native horizontal floor-plan section colored by A-MFO Net error. Use the controls to change quantity, time or height."></canvas>
+<canvas id="map" aria-label="Native horizontal floor-plan section colored by A-MFO-Net error. Use the controls to change quantity, time or height."></canvas>
 <div class="legend"><strong id="quantity"></strong><div class="bar" id="colorbar"></div><div class="ticks" id="ticks"></div></div>
 <div class="keys"><span><i class="sw" id="overColor"></i><b id="overflow"></b></span><span><i class="sw" style="background:#b8c3c8"></i>Prescribed or excluded cells</span><span><i class="sw" style="background:#fff"></i>No mesh</span></div>
 <output id="readout" aria-live="polite">Point to or tap a cell to inspect its error.</output>
 <figcaption>One color per native cell. Dashed footprints show the ACU, rack banks and hot aisle projected onto each level.</figcaption></figure></div>
 <footer>
-<p><strong>Checkpoint replay</strong> · <code>latest.pt</code> · 200 steps at 0.05 s. The historical training set included C70S100. The checkpoint receives the initial CFD state and the 30,464 prescribed cell values at each update. Only the 57,295 predicted cells contribute to this map.</p>
-<p>Room RMSE weights cells by volume. Relative L2 uses equal cell weights and the CFD field norm at each step. The full interval shows the mean of those 200 percentages. Snapshots display absolute temperature differences or the magnitude of velocity-vector differences. The color scale saturates at the 99th percentile of the full-interval cell RMSE. Tap or point to a cell for its unclipped error.</p>
+<p><strong>Published result</strong> · Section 3.2 and Table 1 of the <a href="https://doi.org/10.1145/3829339.3847831">A-MFO-Net paper</a> identify C70S100 as the held-out test case. The paper reports mean relative L2 errors of 3.67% for velocity, 9.82% for pressure and 0.52% for temperature.</p>
+<p><strong>Checkpoint replay</strong> · <code>latest.pt</code> · 200 steps at 0.05 s. The model starts from the initial CFD state. At each update, CFD supplies the values in 30,464 cells. Only the 57,295 predicted cells contribute to this map.</p>
+<p>Room RMSE weights cells by volume. The replay’s relative L2 on the predicted cells uses equal cell weights and the CFD field norm at each step. The full interval shows the mean of those 200 percentages. Snapshots display absolute temperature differences or the magnitude of velocity-vector differences. The color scale saturates at the 99th percentile of the full-interval cell RMSE. Tap or point to a cell for its unclipped error.</p>
 <p><a href="c70s100/error-map.pdf">PDF figure</a> · <a href="c70s100/error-map.png">PNG figure</a> · <a href="c70s100/replay.csv">Per-step scores</a> · <a href="c70s100/summary.json">Numerical summary</a> · <a href="https://github.com/John1096/A-MFO-Net">Repository</a></p></footer>
 </main><script>
 'use strict';

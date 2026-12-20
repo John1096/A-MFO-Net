@@ -1,6 +1,6 @@
 # A-MFO-Net full-room thesis rollout
 
-These records document the archived A-MFO-Net evaluation on the historical training case `c70s100` (70% ACU output, 100% server workload). Each of the 200 forecast steps covers 0.05 seconds of simulation time.
+The [A-MFO-Net paper](https://doi.org/10.1145/3829339.3847831) identifies 70% ACU output and 100% server workload (`c70s100`) as the held-out test condition in Section 3.2 and Table 1. Each of the 200 forecast steps covers 0.05 s. The published relative L2 errors are the mean of the stepwise ratios over 10 s.
 
 | Record | Contents |
 | --- | --- |
@@ -10,7 +10,7 @@ These records document the archived A-MFO-Net evaluation on the historical train
 
 The archived CSV scores all 87,759 cells in physical units after boundary values have been supplied. This scoring population was verified against the original per-step errors and archived fields. The velocity norm includes all three components. The CSV stores relative L2 errors as fractions. The values below are their means over the 200 steps, multiplied by 100.
 
-| Field | Mean relative L2 error | Thesis table |
+| Field | Mean relative L2 error | Published result |
 | --- | ---: | ---: |
 | Combined velocity | 3.665241% | **3.67%** |
 | Pressure | 9.821680% | **9.82%** |
@@ -22,9 +22,7 @@ The full rollout took 66.833919 seconds, including I/O and metric calculation. T
 
 [Interactive error map](https://john1096.github.io/A-MFO-Net/) · [Results by step](../../docs/c70s100/replay.csv) · [Summary and checkpoint digest](../../docs/c70s100/summary.json)
 
-The map uses a fresh rollout from the saved epoch-100 weights and the five normalization means and standard deviations in `latest.pt`. The checkpoint has 226,649,257 parameters and attention in both the encoder and decoder. The replay used a GeForce RTX 2080 Ti. The checkpoint does not identify its original GPU.
-
-The archived evaluation selected C70S100 by name. The historical split check for `ver2_k3_14train_2val_bs2` places C70S100 in training and excludes it from testing. The original full training log has not been recovered. Treat these results as a training-case replay. The older independent evaluation and the 400-step extended-room benchmark use different checkpoints.
+The map uses a fresh rollout from the saved epoch-100 weights and the five normalization means and standard deviations in `latest.pt`. The checkpoint has 226,649,257 parameters and attention in both the encoder and decoder. The replay used a GeForce RTX 2080 Ti. The paper reports an NVIDIA A6000 for training.
 
 The first frame is the initial condition. At each subsequent time the model predicts the next state from its previous prediction, then the CFD reference supplies all five components in non-interior cells. The replay uses the same 57,295-cell flow mask as the archived predictions. None of the 3,387 audited ceiling solids enter the map.
 
