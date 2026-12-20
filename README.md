@@ -5,7 +5,7 @@ A-MFO-Net was accepted for [SIGGRAPH Asia 2026 Technical Communications](https:/
 This repository contains the A-MFO-Net implementation for three-dimensional
 server-room flow, pressure, and temperature forecasting. The repository includes selected figures and per-step
 metrics from the 90% ACU extended-room benchmark and the 70% ACU thesis case.
-The CFD dataset, trained weights, and prediction trajectories are not included.
+The [CFD dataset](#data-and-environment), trained weights, and prediction trajectories are not included.
 
 ## Full-room thesis result at 70% ACU output
 
@@ -68,8 +68,11 @@ each step. The [configuration](gnnfno_bc/config_amfo.yaml) and
 
 ## Data and environment
 
-The data are not publicly available in this draft, and no data license is
-asserted here. Supply a local directory with the 17 case directories named in
+The CFD dataset is too large to include in this repository. To request access,
+email [etiu1096@gmail.com](mailto:etiu1096@gmail.com).
+No data license is specified here.
+
+Supply a local directory with the 17 case directories named in
 `gnnfno_bc/c89_matched_benchmark_split.json`. Each case needs consecutive
 `1_0.vtk`, `1_1.vtk`, … frames. The loader expects velocity, pressure, and
 temperature arrays plus six-class `boundary_types` or `boundary_type` fields;
