@@ -7,36 +7,29 @@ server-room flow, pressure, and temperature forecasting. The repository includes
 metrics from the 90% ACU extended-room benchmark and the 70% ACU thesis case.
 The [CFD dataset](#data-and-environment), trained weights, and prediction trajectories are not included.
 
-## Full-room thesis result at 70% ACU output
-
-For the full-room study, server workload was 100% in all 13 CFD cases.
-Eleven cases were used for training, 65% ACU output for validation, and
-70% ACU output for the held-out test. The thesis evaluates the three-component
-velocity vector, pressure and temperature on interior nodes against CFD.
-The table gives the mean of the 200 stepwise relative L2 errors over 10 seconds.
-
-| Model | Combined velocity | Pressure | Temperature |
-| --- | ---: | ---: | ---: |
-| A-MFO-Net (final) | **3.67%** | **9.82%** | **0.52%** |
-
-The [rollout summary](metrics/thesis_c70s100/rollout_metrics_summary.txt)
-records the unrounded values. The [per-step CSV](metrics/thesis_c70s100/rollout_metrics_per_step.csv)
-gives each step's errors. The [timing log](metrics/thesis_c70s100/timing.txt)
-records 66.834 s end to end, including I/O and error calculation, with 42.437 s
-spent in model forward passes.
-
 ## Interactive data-center error map
 
-[Open the interactive A-MFO-Net error map](https://john1096.github.io/A-MFO-Net/) · [PDF figure](docs/c70s100/error-map.pdf) · [PNG figure](docs/c70s100/error-map.png) · [Numerical results](docs/c70s100/summary.json)
+[Explore the map](https://john1096.github.io/A-MFO-Net/) · [PDF](docs/c70s100/error-map.pdf) · [PNG](docs/c70s100/error-map.png) · [Per-step results](docs/c70s100/replay.csv) · [Numerical summary](docs/c70s100/summary.json)
 
-This map shows a separate spatial analysis at the same 70% ACU operating
-condition. The [spatial manifest](docs/c70s100/summary.json) identifies the
-map's source files. A common checkpoint with the thesis rollout remains unverified.
-Switch between temperature and velocity, move the height slider, or select **Locate largest error** to jump to the peak at the selected forecast time.
+This map uses a fresh 200-step rollout of the epoch-100 A-MFO-Net checkpoint `latest.pt` at 70% ACU output and 100% server load. **C70S100 is a historical training case.** The run-specific split check places it in the training set. The map shows how closely the checkpoint reproduces this case.
 
-Across 200 forecast steps and 57,295 independently predicted cells, the volume-weighted root-mean-square error against CFD was **0.440 °C** for air temperature and **0.421 m/s** for the velocity vector. Scoring excludes cells whose boundary values were supplied from CFD. The highest cellwise temperature RMSE was above rack bank 3. The highest velocity RMSE was near the floor beside the hot aisle.
+The model starts from the CFD initial state and predicts the interior for 10 seconds. At each 0.05-second update the reference supplies the 30,464 non-interior cell values. The map excludes those cells. Across the 57,295 predicted cells, volume-weighted RMSE was **0.143 °C** for temperature and **0.172 m/s** for the velocity vector.
 
-[![A-MFO-Net data-center error map showing temperature and velocity errors and their peak locations](docs/c70s100/error-map.png)](https://john1096.github.io/A-MFO-Net/)
+Choose a field, a time and a height, or click **Locate largest error** to find the peak across the room. The full-interval view reports cellwise RMSE. The four snapshots show instantaneous error magnitudes.
+
+[![A-MFO-Net temperature and velocity error at a height of 1.20 m and through the largest errors](docs/c70s100/error-map.png)](https://john1096.github.io/A-MFO-Net/)
+
+## Full-room comparison with the archived thesis rollout
+
+The table reports mean stepwise relative L2 over 200 steps. The all-cell rows include the prescribed boundaries, which contribute zero to the error numerator while their field values contribute to the reference norm.
+
+| Evaluation | Cells | Combined velocity | Pressure | Temperature |
+| --- | ---: | ---: | ---: | ---: |
+| [Archived thesis metrics](metrics/thesis_c70s100/) | 87,759 | 3.6652% | 9.8217% | 0.5191% |
+| Checkpoint replay, all cells | 87,759 | 3.6635% | 9.8309% | 0.5188% |
+| Checkpoint replay, predicted cells | 57,295 | **4.7381%** | **11.7655%** | **0.6381%** |
+
+The checkpoint closely reproduces the archived scores. The [comparison notes](metrics/thesis_c70s100/) document the remaining differences and the 20 saved field comparisons. The earlier [independent evaluation](https://github.com/John1096/A-MFO-Net/tree/b551bce9478cb53d53414f2af0c0abb9cc7d54ad/docs/c70s100) used a different checkpoint.
 
 ## Model and initial settings
 

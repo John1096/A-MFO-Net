@@ -1,9 +1,6 @@
 {
   "model": "A-MFO Net",
-  "run": "mfo-downloaded-20261117T062538Z",
   "case": "c70s100",
-  "held_out": true,
-  "epoch": 100,
   "coordinates": "Native X depth, Y height, Z length, metres",
   "reference": "Native CFD cell values on the identical data-center mesh at the same physical times.",
   "forecast": "One 200-step rollout. The first state and each step's noninterior boundary fields come from the CFD data. The interior evolves from the previous prediction.",
@@ -46,58 +43,75 @@
     "velocity_norm_<time>_m_s": "Euclidean norm of predicted minus reference velocity at the single specified forecast time."
   },
   "regional_definition": "Positive native cell volume weights; aggregate squared errors before taking one square root. Region membership uses centers in the surveyed ACU return shaft and hot-aisle boxes, or above the 2.73 m ceiling.",
+  "run": "latest.pt",
+  "epoch": 100,
+  "held_out": false,
   "regions": {
     "all_scored_cells": {
       "cell_count": 57295,
       "volume_m3": 38.53357091266421,
-      "temperature_rmse_C": 0.4397210522858777,
-      "velocity_rmse_m_s": 0.4207995805270584,
-      "temperature_rmse_10s_C": 0.6787486308796898,
-      "velocity_rmse_10s_m_s": 0.5713558623746346
+      "temperature_rmse_C": 0.14259003961940844,
+      "velocity_rmse_m_s": 0.17230371250341736,
+      "temperature_rmse_10s_C": 0.15847238023295712,
+      "velocity_rmse_10s_m_s": 0.17507683160181042
     },
     "ACU_return_shaft": {
       "cell_count": 3691,
       "volume_m3": 1.7334550839309188,
-      "temperature_rmse_C": 0.4762258147533022,
-      "velocity_rmse_m_s": 0.24569902412460587,
-      "temperature_rmse_10s_C": 0.577987041311933,
-      "velocity_rmse_10s_m_s": 0.24593980575366567
+      "temperature_rmse_C": 0.18922652536080567,
+      "velocity_rmse_m_s": 0.12037092186127409,
+      "temperature_rmse_10s_C": 0.13227706385493423,
+      "velocity_rmse_10s_m_s": 0.12345622205270598
     },
     "hot_aisle": {
       "cell_count": 8912,
       "volume_m3": 4.812256593523536,
-      "temperature_rmse_C": 0.59821837058531,
-      "velocity_rmse_m_s": 0.22597488495518148,
-      "temperature_rmse_10s_C": 0.735233979774038,
-      "velocity_rmse_10s_m_s": 0.21737500337469184
+      "temperature_rmse_C": 0.20391489256678977,
+      "velocity_rmse_m_s": 0.10955592961498445,
+      "temperature_rmse_10s_C": 0.10511875671806861,
+      "velocity_rmse_10s_m_s": 0.11750152987398778
     },
     "above_false_ceiling": {
       "cell_count": 1623,
       "volume_m3": 1.4061751705470753,
-      "temperature_rmse_C": 0.4657778414665504,
-      "velocity_rmse_m_s": 0.3183012788403469,
-      "temperature_rmse_10s_C": 0.545197797281283,
-      "velocity_rmse_10s_m_s": 0.2914115023324312
+      "temperature_rmse_C": 0.18788720089231156,
+      "velocity_rmse_m_s": 0.1600746474522221,
+      "temperature_rmse_10s_C": 0.12844623197252494,
+      "velocity_rmse_10s_m_s": 0.14545055916265348
     }
   },
+  "evaluation": "Historical training-case replay. C70S100 was listed in training by the archived run-specific split check. Do not interpret the map as an independent test.",
+  "protocol": "70% ACU output and 100% server load. One initial state and 200 consecutive forecast steps with supplied boundary values. No weight updates.",
   "spatial_distribution": {
-    "temperature_abs_2p5s_C": {
-      "volume_weighted_p50": 0.110565185546875,
-      "volume_weighted_p95": 0.7950935363769531,
-      "volume_weighted_p99": 1.203084945678711,
-      "max": 4.516996383666992,
-      "max_cell_id": 55259,
+    "velocity_norm_2p5s_m_s": {
+      "volume_weighted_p50": 0.10977191162736351,
+      "volume_weighted_p95": 0.32206376742438225,
+      "volume_weighted_p99": 0.4568463185025561,
+      "max": 1.679623837999672,
+      "max_cell_id": 57095,
       "max_cell_center_xyz_m": [
-        2.305449962615967,
-        2.0165500044822693,
-        3.649999976158142
+        0.16250000149011612,
+        0.006550000049173832,
+        4.75
       ]
     },
-    "velocity_norm_2p5s_m_s": {
-      "volume_weighted_p50": 0.18612349890169397,
-      "volume_weighted_p95": 0.5417144722042175,
-      "volume_weighted_p99": 0.8840296156074234,
-      "max": 6.107370008920469,
+    "temperature_abs_2p5s_C": {
+      "volume_weighted_p50": 0.04573822021484375,
+      "volume_weighted_p95": 0.33150672912597656,
+      "volume_weighted_p99": 0.5597133636474609,
+      "max": 1.783853530883789,
+      "max_cell_id": 75041,
+      "max_cell_center_xyz_m": [
+        2.962499976158142,
+        0.12560000270605087,
+        3.625
+      ]
+    },
+    "velocity_norm_5s_m_s": {
+      "volume_weighted_p50": 0.12198523694792986,
+      "volume_weighted_p95": 0.31438038161663917,
+      "volume_weighted_p99": 0.4332202439696723,
+      "max": 1.4452428605070058,
       "max_cell_id": 57095,
       "max_cell_center_xyz_m": [
         0.16250000149011612,
@@ -106,22 +120,22 @@
       ]
     },
     "temperature_abs_5s_C": {
-      "volume_weighted_p50": 0.1502857208251953,
-      "volume_weighted_p95": 0.7730598449707031,
-      "volume_weighted_p99": 1.3030776977539062,
-      "max": 6.5340118408203125,
-      "max_cell_id": 55259,
+      "volume_weighted_p50": 0.07952308654785156,
+      "volume_weighted_p95": 0.24351119995117188,
+      "volume_weighted_p99": 0.35147857666015625,
+      "max": 2.1739063262939453,
+      "max_cell_id": 54784,
       "max_cell_center_xyz_m": [
-        2.305449962615967,
-        2.0165500044822693,
+        1.7350000143051147,
+        1.9305500388145447,
         3.649999976158142
       ]
     },
-    "velocity_norm_5s_m_s": {
-      "volume_weighted_p50": 0.22282424577380974,
-      "volume_weighted_p95": 0.6606295068257131,
-      "volume_weighted_p99": 0.9731555628920182,
-      "max": 5.6284908280974815,
+    "velocity_norm_7p5s_m_s": {
+      "volume_weighted_p50": 0.0870420067630084,
+      "volume_weighted_p95": 0.20732158665428002,
+      "volume_weighted_p99": 0.29579602320792253,
+      "max": 1.340140481234043,
       "max_cell_id": 83925,
       "max_cell_center_xyz_m": [
         3.4144999980926514,
@@ -130,108 +144,131 @@
       ]
     },
     "temperature_abs_7p5s_C": {
-      "volume_weighted_p50": 0.21321487426757812,
-      "volume_weighted_p95": 0.8523960113525391,
-      "volume_weighted_p99": 1.8602237701416016,
-      "max": 5.794464111328125,
-      "max_cell_id": 50830,
-      "max_cell_center_xyz_m": [
-        1.1024999618530273,
-        2.0165500044822693,
-        3.649999976158142
-      ]
-    },
-    "velocity_norm_7p5s_m_s": {
-      "volume_weighted_p50": 0.30618016766306105,
-      "volume_weighted_p95": 0.9747860822223074,
-      "volume_weighted_p99": 1.5140301413837995,
-      "max": 6.832608746288317,
-      "max_cell_id": 83914,
+      "volume_weighted_p50": 0.06732177734375,
+      "volume_weighted_p95": 0.2218170166015625,
+      "volume_weighted_p99": 0.3380241394042969,
+      "max": 2.1706390380859375,
+      "max_cell_id": 31743,
       "max_cell_center_xyz_m": [
         3.4144999980926514,
-        0.006550000049173832,
-        5.252500057220459
-      ]
-    },
-    "temperature_abs_10s_C": {
-      "volume_weighted_p50": 0.473358154296875,
-      "volume_weighted_p95": 1.1342639923095703,
-      "volume_weighted_p99": 2.2483367919921875,
-      "max": 5.50140380859375,
-      "max_cell_id": 50830,
-      "max_cell_center_xyz_m": [
-        1.1024999618530273,
         2.0165500044822693,
-        3.649999976158142
+        1.25
       ]
     },
     "velocity_norm_10s_m_s": {
-      "volume_weighted_p50": 0.3879444953484419,
-      "volume_weighted_p95": 1.1048180597540755,
-      "volume_weighted_p99": 1.6624565388070836,
-      "max": 6.676489415856326,
-      "max_cell_id": 83914,
+      "volume_weighted_p50": 0.12988192339849094,
+      "volume_weighted_p95": 0.3158127078500486,
+      "volume_weighted_p99": 0.48148471487869554,
+      "max": 2.1766507311678587,
+      "max_cell_id": 83925,
       "max_cell_center_xyz_m": [
         3.4144999980926514,
         0.006550000049173832,
-        5.252500057220459
+        5.3500001430511475
+      ]
+    },
+    "temperature_abs_10s_C": {
+      "volume_weighted_p50": 0.08710098266601562,
+      "volume_weighted_p95": 0.3101615905761719,
+      "volume_weighted_p99": 0.5143795013427734,
+      "max": 2.302642822265625,
+      "max_cell_id": 75041,
+      "max_cell_center_xyz_m": [
+        2.962499976158142,
+        0.12560000270605087,
+        3.625
       ]
     },
     "temperature_rmse_C": {
-      "volume_weighted_p50": 0.25352290798701854,
-      "volume_weighted_p95": 0.8180502481570568,
-      "volume_weighted_p99": 1.422009696644924,
-      "max": 5.0643558139496925,
-      "max_cell_id": 55259,
+      "volume_weighted_p50": 0.0988707047638005,
+      "volume_weighted_p95": 0.2626931819173083,
+      "volume_weighted_p99": 0.36179175240773664,
+      "max": 1.7113680204855852,
+      "max_cell_id": 75041,
       "max_cell_center_xyz_m": [
-        2.305449962615967,
-        2.0165500044822693,
-        3.649999976158142
+        2.962499976158142,
+        0.12560000270605087,
+        3.625
       ]
     },
     "velocity_rmse_m_s": {
-      "volume_weighted_p50": 0.32026204155982396,
-      "volume_weighted_p95": 0.7620204225105985,
-      "volume_weighted_p99": 1.0836034176047467,
-      "max": 6.1438056927960165,
-      "max_cell_id": 83914,
+      "volume_weighted_p50": 0.15615357570604566,
+      "volume_weighted_p95": 0.2738583498609584,
+      "volume_weighted_p99": 0.3481603098316708,
+      "max": 1.379978748964516,
+      "max_cell_id": 57095,
       "max_cell_center_xyz_m": [
-        3.4144999980926514,
+        0.16250000149011612,
         0.006550000049173832,
-        5.252500057220459
+        4.75
       ]
     }
   },
-  "provenance": {
-    "paths_relative_to_workspace": {
-      "MFO_Net/gnnfno_bc/runs_downloaded/mfo-downloaded-20261117T062538Z/checkpoints/epoch_0100.pt": "8fed24c001cd1de1b3038ffe7293385b01fc7101c2bf1d3449960771052bce67",
-      "MFO_Net/gnnfno_bc/runs_downloaded/mfo-downloaded-20261117T062538Z/test_rollout/c70s100/trajectory.npz": "fc370195de6b5891b64222383b837bbdee9f881aa6c90491894d23d0c9e00be1",
-      "MFO_Net/gnnfno_bc/runs_downloaded/mfo-downloaded-20261117T062538Z/case_split.json": "7d57ae65df8f50e07cbb36204e301d5f4327c39c725793275d4caed8eabbe8b6",
-      "MFO_Net/gnnfno_bc/runs_downloaded/mfo-downloaded-20261117T062538Z/resolved_config.yaml": "14793e059470d48e3d84d6f0ad5d9ec4f8b002781aa28f12fe5c1d1fc5e8cb1a",
-      "boundary_typed_vtk_local/c70s100/1_0.vtk": "ea23e706e0aec8d43059aa61ea8bb960d3060ec2e974c35100c84135d9c289e9",
-      "vtkdata/c70s100/1.pvd": "c4bb844299d4a2f7701f28e72de4a62144903a0a0fc73988ab73f08b000b8c65",
-      "MFO_Net/rendering/data_explorer/containment_solid_cell_ids.npy": "e449c397d6e0a705b5d6441cd1d0253cad4b47c97550c7febb4aa1b745b44147",
-      "MFO_Net/rendering/data_explorer/containment_animation_manifest.json": "40dfdf854006a30faf7196613b4036fcf5d7c72b0e99f9dc90948b4d28ede932",
-      "MFO_Net/rendering/output/containment_delivery_manifest.json": "9e316dea93c7d73b7750ec89893e0fdd38f4e2419d08a75cc8f628abb2b3360f",
-      "MFO_Net/rendering/data_prediction/scene_manifest.json": "cba0be047e66dcbe0b763eb28e5ebf12362ee56d63bdd79acc380c5d976cf36e",
-      "MFO_Net/gnnfno_bc/runs_downloaded/mfo-downloaded-20261117T062538Z/test_rollout/c70s100/rollout_metrics_per_step.csv": "8bdbf6e83ce2108c6faccdbbc84129184aa0c5a0d1794330044025c7d028def0",
-      "MFO_Net/gnnfno_bc/train_gnn_fno_semibc.py": "2ec49fe8c826ce3561bcded4248e9bc18451d86fdbea7c9d20bb31709aea9da7"
+  "mean_step_relative_l2_pct": {
+    "velocity": {
+      "all": 3.663482810370624,
+      "interior": 4.738065017585926,
+      "archived_all": 3.665240578353405,
+      "all_float64": 3.66347871951123
     },
-    "trajectory_equal_to_exported_prediction_snapshots": {
-      "pred_0000.vtk": "403d0cf31501458a109ca22ae20b76911081c95488119c2f981a2fa67dae8688",
-      "pred_0050.vtk": "165e68956934054f826fc113b349a5dee60fd311f775718a183bf10b4e259cac",
-      "pred_0100.vtk": "28f653039b01a3e3749272ac29b9164918c80b2a91158aefd28d58bff562e733",
-      "pred_0150.vtk": "9417c28c728d3677aa7b331f30a1be1e0fadae83e983f2f26c9de0a77111c564",
-      "pred_0200.vtk": "cbaa4ae199abdad023ca1d2ed72f6c11670a759933ddd75342c1556e6e97b070"
+    "temperature": {
+      "all": 0.5187877378193662,
+      "interior": 0.6380945556775401,
+      "archived_all": 0.5190682563697919,
+      "all_float64": 0.518783392104015
     },
-    "native_reference_hashes_verified_against": "MFO_Net/rendering/data_explorer/containment_animation_manifest.json",
-    "ordered_reference_file_hashes_sha256": "164e5e6643c07a5761f3ba3f3fdaca5dfe5cb68e78e85fc6970abbabb84220ab",
-    "mesh_verification": "Coordinates, cell types, connectivity and native cell ordering matched at all 201 times. At 0 s all fields matched exactly. On the copied cells all five channels matched exactly at every frame. Five independent saved prediction VTKs matched the trajectory exactly.",
-    "max_abs_difference_from_archived_all_cell_step_rmse": {
-      "vel_vec_rmse": 0.0,
-      "temperature_rmse": 0.0,
-      "pressure_rmse": 0.0
+    "pressure": {
+      "all": 9.830934021621943,
+      "interior": 11.765505596161363,
+      "archived_all": 9.821680277585983,
+      "all_float64": 9.830160187422212
     }
   },
-  "fields_vtu_sha256": "0ec172abd1fbcb8f90cf0587f651956f56a19ad965cbf928288846f2dccf5dbc"
+  "metric_definition": "The map pools squared errors over native volumes of predicted cells and 200 positive times. Relative L2 is the unweighted mean of stepwise norm ratios in physical units, expressed as a percent. All cells include copied boundaries. All and archived_all use the original float32 calculation. Interior and all_float64 use float64.",
+  "provenance": {
+    "checkpoint_sha256": "31c50a5f6c8deb104c20304d377cec0c22641d386871ef2b96557e355ed162ce",
+    "parameters": 226649257,
+    "driver_sha256": "c57ea0316f5a41cbc27c94cdddec8fad53f677bea1a2a5295303ee9d7e24c799",
+    "replay_gpu": "NVIDIA GeForce RTX 2080 Ti",
+    "replay_torch": "2.8.0+cu128",
+    "training_gpu": "Not recorded in the checkpoint",
+    "archived_per_step_csv_sha256": "caa08f8023d94d168b2515d1cd21b694533fcb5c6a80f4a2b9d43d2d3fa99c39",
+    "reference_frames": 201,
+    "ordered_reference_file_hashes_sha256": "164e5e6643c07a5761f3ba3f3fdaca5dfe5cb68e78e85fc6970abbabb84220ab",
+    "field_order_verified_at_archived_steps": [
+      6,
+      15,
+      18,
+      25,
+      29,
+      45,
+      46,
+      71,
+      72,
+      104,
+      106,
+      117,
+      118,
+      123,
+      137,
+      152,
+      170,
+      184,
+      185,
+      193
+    ],
+    "max_archived_snapshot_rms_difference": {
+      "velocity": 0.0009683791888132054,
+      "temperature": 0.0011810008114818927,
+      "pressure": 0.17845638249498313
+    },
+    "max_abs_difference_from_archived_stepwise_pct_points": {
+      "velocity": 0.0030387192964553833,
+      "temperature": 0.0010889023542404175,
+      "pressure": 0.014884769916534424
+    },
+    "prediction_sha256": "aeebac48515816dee3083938a2e41df02edfab648fe3ca3d6ad3fd7402fa9104",
+    "fields_vtu_sha256": "1d271f39c5c7b716f06142c3e30fda579d7377335254ee99bf162541280cfd53",
+    "stepwise_scores_sha256": "b41b62b4651e1757bd45cd0aac480e5cfea1133d385fc8691ce4c0afbd7dfc6d"
+  }
 }
